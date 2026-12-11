@@ -432,9 +432,9 @@ themes:
       description:
         de: >-
           Originalbezeichnung gemäss der Legende der zugrundeliegenden geologischen
-          Karte
+          Karte (`ORIG_DESC`)
         fr: >-
-          Description selon la légende de la carte géologique originale
+          Description selon la légende de la carte géologique originale (`ORIG_DESC`)
       cardinality: "1"
       mandatory: false
       change: renamed

@@ -6,6 +6,55 @@
 # Cross-reference: DATA_RELEASES.yaml references these via schema_version.
 
 schema_versions:
+  - version: "4.7.0"
+    git_tag: "v4.7.0"
+    date: "2026-12-15"
+    model_transition: "4.6 -> 4.7"
+    note: ""
+    changes:
+      - class: "Bedrock_PLG"
+        attribute: "Geol_Mapping_Unit, Litstrat_Formation_Bank, Tecto, Chrono, Litho"
+        type: "hierarchy_changed"
+        description_de: >
+          Hinzugefügte und modifizierte Listenwerte in den Bedrock-Attributen
+          (Geol_Mapping_Unit: +61/~31, Litstrat_Formation_Bank: +4/~4, Tecto: +3, Chrono: +2, Litho: +1).
+          Umbenennung der Einheiten Gäbris, Höhronen und Kronberg von «Nagelfluh» in «Formation».
+        description_fr: >
+          Objets de listes de valeurs ajoutés et modifiés dans les attributs Bedrock
+          (Geol_Mapping_Unit : +61/~31, Litstrat_Formation_Bank : +4/~4, Tecto : +3, Chrono : +2, Litho : +1).
+          Les unités Gäbris, Höhronen et Kronberg passent de « Nagelfluh » à « Formation ».
+        motivation: New categories for importing new mapsheets
+
+      - class: "Unco_Deposits_PLG"
+        attribute: "Litho_Unco"
+        type: "hierarchy_changed"
+        description_de: >
+          Hinzugefügter Listenwert für Lockergesteine (Litho_Unco: +1)
+        description_fr: >
+          Objet de liste de valeurs ajouté pour les dépôts meubles (Litho_Unco : +1)
+        motivation: New categories for importing new mapsheets
+
+      - class: "Unconsolidated_Deposits_PT"
+        attribute: "runc_geol_mapping_unit"
+        type: "data_fill"
+        description_de: >
+          Die Werte von `rock_spe` (Feld RUNC_ROCK_SPE) wurden in `runc_geol_mapping_unit`
+          (Feld RUNC_GEOL_MAPPING_UNIT) kopiert und in gültige Codes der Kartiereinheiten
+          (GC_GEOL_MAPPING_UNIT_CD) umgewandelt. `rock_spe` und die Werteliste
+          GC_PNT_RUNC_ROCK_SPE_CD werden später entfernt.
+        description_fr: >
+          Les valeurs de `rock_spe` (champ RUNC_ROCK_SPE) ont été copiées dans
+          `runc_geol_mapping_unit` (champ RUNC_GEOL_MAPPING_UNIT) et converties en codes
+          valides des unités de cartographie géologique (GC_GEOL_MAPPING_UNIT_CD).
+          `rock_spe` et la liste GC_PNT_RUNC_ROCK_SPE_CD seront supprimés ultérieurement.
+        motivation: >
+          Préparer le remplacement de `rock_spe` par `runc_geol_mapping_unit`.
+          Conversion effectuée début novembre 2026.
+
+  - version: "4.6.1"
+    git_tag: "v4.6.1"
+    date: "2026-11-17"
+    note: "Patch release — tooling fixes only (removing .docx, adding IT and EN to artefacts, fontawsomes upgrade)"
   - version: "4.6.0"
     git_tag: "v4.6.0"
     date: "2026-09-15"
