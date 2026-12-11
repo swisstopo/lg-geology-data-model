@@ -235,7 +235,7 @@ cover-image:
 diagram: assets
 	rm -rf $(OUTPUT_DIR)/ER-GCOVER.*
 	# python create_gv.py
-	gcover schema diagram --output $(OUTPUT_DIR)/diagram.puml   --no-domains  --title "GeoCover 2D Schema $(RELEASE)"  $(EXPORT_DIR)/geocover-schema-sde.json
+	gcover schema diagram --output $(OUTPUT_DIR)/diagram.puml   --no-domains --max-fields 0 --title "GeoCover 2D Schema $(RELEASE)"  $(EXPORT_DIR)/geocover-schema-sde.json
 
 ## diagram-pdf: Render outputs/diagram.puml to PDF via the local PlantUML jar
 diagram-pdf:
