@@ -35,18 +35,21 @@ schema_versions:
         motivation: New categories for importing new mapsheets
 
       - class: "Unconsolidated_Deposits_PT"
-        attribute: "rock_spe"
-        type: "domain_source_changed"
+        attribute: "runc_geol_mapping_unit"
+        type: "data_fill"
         description_de: >
-          Das Attribut `rock_spe` (Feld RUNC_ROCK_SPE) verwendet die Werteliste der
-          Kartiereinheiten (GC_GEOL_MAPPING_UNIT_CD) anstelle von GC_PNT_RUNC_ROCK_SPE_CD.
+          Die Werte von `rock_spe` (Feld RUNC_ROCK_SPE) wurden in `runc_geol_mapping_unit`
+          (Feld RUNC_GEOL_MAPPING_UNIT) kopiert und in gültige Codes der Kartiereinheiten
+          (GC_GEOL_MAPPING_UNIT_CD) umgewandelt. `rock_spe` und die Werteliste
+          GC_PNT_RUNC_ROCK_SPE_CD werden später entfernt.
         description_fr: >
-          L'attribut `rock_spe` (champ RUNC_ROCK_SPE) utilise la liste des unités de
-          cartographie géologique (GC_GEOL_MAPPING_UNIT_CD) à la place de
-          GC_PNT_RUNC_ROCK_SPE_CD.
+          Les valeurs de `rock_spe` (champ RUNC_ROCK_SPE) ont été copiées dans
+          `runc_geol_mapping_unit` (champ RUNC_GEOL_MAPPING_UNIT) et converties en codes
+          valides des unités de cartographie géologique (GC_GEOL_MAPPING_UNIT_CD).
+          `rock_spe` et la liste GC_PNT_RUNC_ROCK_SPE_CD seront supprimés ultérieurement.
         motivation: >
-          Les valeurs de RUNC_ROCK_SPE ont été corrigées début novembre 2026 pour être des
-          codes GC_GEOL_MAPPING_UNIT_CD valides, ce qui facilite le passage à ce domaine.
+          Préparer le remplacement de `rock_spe` par `runc_geol_mapping_unit`.
+          Conversion effectuée début novembre 2026.
 
   - version: "4.6.1"
     git_tag: "v4.6.1"
