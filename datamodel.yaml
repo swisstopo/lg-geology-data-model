@@ -82,8 +82,8 @@ themes:
       cardinality: "1"
       mandatory: false
     - name: rock_spe
-      att_type: CD
-      value: GC_PNT_RUNC_ROCK_SPE_CD
+      att_type: annex
+      value: GC_GEOL_MAPPING_UNIT_CD
       description:
         de: Bezeichnung des Leitgesteins.
         fr: Description de la roche repère
