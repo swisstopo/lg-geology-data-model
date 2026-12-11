@@ -34,6 +34,23 @@ schema_versions:
           Objet de liste de valeurs ajouté pour les dépôts meubles (Litho_Unco : +1)
         motivation: New categories for importing new mapsheets
 
+      - class: "Unconsolidated_Deposits_PT"
+        attribute: "runc_geol_mapping_unit"
+        type: "data_fill"
+        description_de: >
+          Die Werte von `rock_spe` (Feld RUNC_ROCK_SPE) wurden in `runc_geol_mapping_unit`
+          (Feld RUNC_GEOL_MAPPING_UNIT) kopiert und in gültige Codes der Kartiereinheiten
+          (GC_GEOL_MAPPING_UNIT_CD) umgewandelt. `rock_spe` und die Werteliste
+          GC_PNT_RUNC_ROCK_SPE_CD werden später entfernt.
+        description_fr: >
+          Les valeurs de `rock_spe` (champ RUNC_ROCK_SPE) ont été copiées dans
+          `runc_geol_mapping_unit` (champ RUNC_GEOL_MAPPING_UNIT) et converties en codes
+          valides des unités de cartographie géologique (GC_GEOL_MAPPING_UNIT_CD).
+          `rock_spe` et la liste GC_PNT_RUNC_ROCK_SPE_CD seront supprimés ultérieurement.
+        motivation: >
+          Préparer le remplacement de `rock_spe` par `runc_geol_mapping_unit`.
+          Conversion effectuée début novembre 2026.
+
   - version: "4.6.1"
     git_tag: "v4.6.1"
     date: "2026-11-17"
