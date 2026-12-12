@@ -247,3 +247,35 @@ def test_missing_translation_workbook_raises(tmp_path, monkeypatch):
 
     with pytest.raises(FileNotFoundError, match="_GeolCodeText_Trad.xlsx"):
         config.translation_df
+
+
+# ---------------------------------------------------------------------------
+# 9. Translation coverage
+# ---------------------------------------------------------------------------
+
+def test_geolcode_coverage_ignores_german_placeholders():
+    import pandas as pd
+    from gcdocs.translation.coverage import geolcode_coverage
+
+    df = pd.DataFrame(
+        {
+            "DE": ["Eins", "Zwei"],
+            "FR": ["un", "Zwei"],
+            "IT": ["uno", "-"],
+            "EN": ["one", None],
+            "source": ["workbook", "coded_domains"],
+        },
+        index=["1", "2"],
+    )
+    # "3" is used by the document but has no row at all
+    assert geolcode_coverage(df, {"1", "2", "3"}) == {
+        "DE": 2, "FR": 1, "IT": 1, "EN": 1,
+    }
+
+
+def test_description_coverage():
+    from gcdocs.translation.coverage import description_coverage
+
+    model = {"themes": [{"description": {"de": "a", "fr": "b"},
+                         "attributes": [{"description": {"de": "c", "it": " "}}]}]}
+    assert description_coverage(model) == (2, {"DE": 2, "FR": 1, "IT": 0, "EN": 0})
