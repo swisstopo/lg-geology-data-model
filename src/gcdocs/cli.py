@@ -127,6 +127,7 @@ def generate(ctx, lang, datamodel, output, input_dir):
             click.echo("   - coded_domains.json")
             click.echo("   - subtypes_dict.json")
             click.echo("   - geocover-schema-sde.json")
+            click.echo("   - _GeolCodeText_Trad.xlsx")
             sys.exit(1)
 
         # Save translation
@@ -478,6 +479,7 @@ def export_geolcodes(ctx, input_dir, output):
             click.echo("   - coded_domains.json")
             click.echo("   - subtypes_dict.json")
             click.echo("   - geocover-schema-sde.json")
+            click.echo("   - _GeolCodeText_Trad.xlsx")
             sys.exit(1)
 
         count = export_all_geolcodes(config, output)

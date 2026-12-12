@@ -231,3 +231,19 @@ def test_extract_subtypes_empty():
 def test_available_languages():
     from gcdocs.config import AVAILABLE_LANGUAGES
     assert set(AVAILABLE_LANGUAGES) == {"de", "fr", "it", "en"}
+
+
+# ---------------------------------------------------------------------------
+# 8. Translation workbook is mandatory
+# ---------------------------------------------------------------------------
+
+def test_missing_translation_workbook_raises(tmp_path, monkeypatch):
+    """A missing workbook must fail loudly, not produce untranslated documents."""
+    from gcdocs.config import GeoDataConfig
+
+    monkeypatch.chdir(tmp_path)  # _find_file also searches the current directory
+    config = GeoDataConfig(tmp_path)
+    config._domains = {"1": "Eins"}
+
+    with pytest.raises(FileNotFoundError, match="_GeolCodeText_Trad.xlsx"):
+        config.translation_df
