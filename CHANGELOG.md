@@ -1,5 +1,10 @@
 # Changelog
 
+
+## [4.6.2] - 2026-12-14
+### Fixed
+- Typo on cover pages
+
 ## [4.6.0] - 2026-09-15
 ### Fixed
 - Documenting `gcover schema`  tables and schema extraction
