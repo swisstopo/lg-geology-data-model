@@ -1,9 +1,34 @@
 # Changelog
 
+## [4.7.0] - 2026-12-15
+### Added
+- New Bedrock and Unconsolidated Deposits list values for the new mapsheets (see `SCHEMA_CHANGES.yaml`)
+- Translation coverage summary printed by `gcdocs generate` and shown in the CI run
+
+### Changed
+- `rock_spe` values copied to `runc_geol_mapping_unit` (`Unconsolidated_Deposits_PT`)
+- New cover image, with relief now taken from `wms.geo.admin.ch`
+
+### Fixed
+- `gcdocs generate` stops if the translation workbook `_GeolCodeText_Trad.xlsx` is missing
+- ER diagram shows all fields instead of the first 20
+- German names `Bundesamt für Landestopografie` and `Landesgeologie`
 
 ## [4.6.2] - 2026-12-14
 ### Fixed
 - Typo on cover pages
+
+## [4.6.1] - 2026-11-17
+### Added
+- R19 mapsheets
+- IT and EN PDFs in the release artefacts
+
+### Changed
+- `.docx` files removed from the release artefacts
+
+### Fixed
+- Missing `abor_fm_b` attribute (boreholes)
+- FontAwesome upgrade for the PDF build
 
 ## [4.6.0] - 2026-09-15
 ### Fixed
