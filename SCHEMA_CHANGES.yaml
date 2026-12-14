@@ -51,10 +51,16 @@ schema_versions:
           Préparer le remplacement de `rock_spe` par `runc_geol_mapping_unit`.
           Conversion effectuée début novembre 2026.
 
+  - version: "4.6.2"
+    git_tag: "v4.6.2"
+    date: "2026-12-14"
+    note: "Patch release — tooling fixes only (typos)"
+
   - version: "4.6.1"
     git_tag: "v4.6.1"
     date: "2026-11-17"
-    note: "Patch release — tooling fixes only (removing .docx, adding IT and EN to artefacts, fontawsomes upgrade)"
+    note: "Patch release — tooling fixes only (removed .docx, added IT and EN, fixed boreholes, added R19 mapsheets)"
+
   - version: "4.6.0"
     git_tag: "v4.6.0"
     date: "2026-09-15"
