@@ -27,6 +27,7 @@ from .translation.model_translator import (HierarchicalDatamodelProcessor,
                                            HierarchicalTranslationManager,
                                            ModelProcessor,
                                            ModelTranslationManager)
+from .translation.coverage import format_summary
 from .translation.translator import TranslationManager
 
 
@@ -108,9 +109,15 @@ def gcdocs(ctx, debug, logfile):
     default=None,
     help="Directory containing input JSON files (default: model.sources_dir from release.yaml)",
 )
+@click.option(
+    "--summary-file",
+    type=click.Path(dir_okay=False),
+    default=None,
+    help="Also append the translation coverage table (Markdown) to this file",
+)
 @click.argument("datamodel", type=click.Path(exists=True))
 @click.pass_context
-def generate(ctx, lang, datamodel, output, input_dir):
+def generate(ctx, lang, datamodel, output, input_dir, summary_file):
     """Generate Markdown documentation from YAML datamodel
 
     Creates {lang}/datamodel.md and supporting files.
@@ -127,6 +134,7 @@ def generate(ctx, lang, datamodel, output, input_dir):
             click.echo("   - coded_domains.json")
             click.echo("   - subtypes_dict.json")
             click.echo("   - geocover-schema-sde.json")
+            click.echo("   - _GeolCodeText_Trad.xlsx")
             sys.exit(1)
 
         # Save translation
@@ -147,6 +155,16 @@ def generate(ctx, lang, datamodel, output, input_dir):
         for lg in lang:
             output_path = generator.generate_markdown(datamodel, lg.lower(), output)
             click.echo(f"✓ Generated Markdown documentation in {output_path}")
+        # Re-read the YAML: the generator fills missing IT/EN with German in its copy
+        with open(datamodel, encoding="utf-8") as f:
+            summary = format_summary(
+                translation_df, generator.geol_translator.used_codes, yaml.safe_load(f)
+            )
+        click.echo(f"\n{summary}")
+        if summary_file:
+            with open(summary_file, "a", encoding="utf-8") as f:
+                f.write(summary)
+
         click.echo("💡 Next steps:")
         click.echo("   make pdfs    # Generate PDF with pandoc")
         click.echo("   make docx    # Generate DOCX with pandoc")
@@ -478,6 +496,7 @@ def export_geolcodes(ctx, input_dir, output):
             click.echo("   - coded_domains.json")
             click.echo("   - subtypes_dict.json")
             click.echo("   - geocover-schema-sde.json")
+            click.echo("   - _GeolCodeText_Trad.xlsx")
             sys.exit(1)
 
         count = export_all_geolcodes(config, output)
