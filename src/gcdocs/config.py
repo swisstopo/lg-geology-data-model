@@ -387,15 +387,18 @@ class GeoDataConfig:
             # 3. Load new Excel translations (if available)
             trad_fname = "_GeolCodeText_Trad.xlsx"
             excel_file = self._find_file(trad_fname)
-            if excel_file:
-                df_excel = pd.read_excel(excel_file, sheet_name="Tabelle1")
-                df_excel["GeolCodeInt"] = df_excel["GeolCodeInt"].astype("string")
-                df_excel["source"] = trad_fname
-                dataframes.append(df_excel)
-                logger.debug(df_excel.head(5))
-                logger.info(
-                    f"Loaded Excel translations from {excel_file.resolve()}: {len(df_excel)} entries"
+            if not excel_file:
+                raise FileNotFoundError(
+                    f"Translation workbook {trad_fname} not found in {self.input_dir}"
                 )
+            df_excel = pd.read_excel(excel_file, sheet_name="Tabelle1")
+            df_excel["GeolCodeInt"] = df_excel["GeolCodeInt"].astype("string")
+            df_excel["source"] = trad_fname
+            dataframes.append(df_excel)
+            logger.debug(df_excel.head(5))
+            logger.info(
+                f"Loaded Excel translations from {excel_file.resolve()}: {len(df_excel)} entries"
+            )
 
             # 4. Load custom chronology translations (if available)
             chrono_file = self._find_file("geolcode_chrono.csv")
@@ -492,6 +495,8 @@ class GeoDataConfig:
             )
             return translation_df
 
+        except FileNotFoundError:
+            raise
         except Exception as e:
             import traceback
             logger.error(f"Failed to load translation data: {e}")

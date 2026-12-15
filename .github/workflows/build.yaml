@@ -162,6 +162,12 @@ jobs:
              make cleanall mds pdfs htmls docxs
              make validate-metadata
 
+      - name: Translation coverage summary
+        shell: bash -el {0}
+        run: |
+          gcdocs generate --lang de,fr,it,en -i "$EXPORT_DIR" -o "$RUNNER_TEMP/coverage" \
+            --summary-file "$GITHUB_STEP_SUMMARY" datamodel.yaml
+
       - name: Create gcover config file
         run: |
           mkdir -p config

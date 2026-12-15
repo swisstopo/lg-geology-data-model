@@ -175,6 +175,7 @@ class Translator:
         self.failed_strings: List[str] = []
         self.fallback_count = 0
         self.fallback_examples: List[str] = []
+        self.used_codes: set[str] = set()  # geolcodes looked up, for coverage
         self._lock = threading.Lock()
         self.df_trad = df_trad
 
@@ -316,6 +317,8 @@ class Translator:
 
         try:
             text_str = str(text)
+            if text_str.isdigit():
+                self.used_codes.add(text_str)
 
             # Try primary language first
             primary_msg = self._get_translation(text_str, lang)

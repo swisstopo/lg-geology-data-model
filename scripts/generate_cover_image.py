@@ -15,7 +15,8 @@ console = Console()
 
 # --- Configuration ---
 WMS_URL = "https://wms.geolover.ch"
-BASE_LAYER = "hillshade"
+BASE_WMS_URL = "https://wms.geo.admin.ch"
+BASE_LAYER = "ch.swisstopo.swissalti3d-reliefschattierung"
 GEO_LAYERS = "bedrock,tecto_lines,unconsolidated,surfaces,linear_features,point_features"
 
 WIDTH, HEIGHT = 1000, 600
@@ -42,7 +43,7 @@ def get_random_location(geojson_path, scale, w, h):
             return pnt.x, pnt.y, px_m
 
 
-def fetch_wms(layers, bbox_str, transparent="FALSE", retries=3):
+def fetch_wms(layers, bbox_str, transparent="FALSE", retries=3, url=WMS_URL):
     params = {
         "SERVICE": "WMS",
         "VERSION": "1.3.0",
@@ -59,7 +60,7 @@ def fetch_wms(layers, bbox_str, transparent="FALSE", retries=3):
     # The backend occasionally returns a truncated/broken PNG under load; a plain
     # retry clears it up almost every time, so don't fail the whole run over it.
     for attempt in range(1, retries + 1):
-        res = requests.get(WMS_URL, params=params, timeout=30)
+        res = requests.get(url, params=params, timeout=30)
         res.raise_for_status()
         try:
             return Image.open(BytesIO(res.content)).convert("RGBA")
@@ -114,7 +115,7 @@ def main(bbox, geojson_path):
         console.print(f"[cyan]Fetching layers for BBox:[/cyan] {bbox_str}")
 
         # Hillshade doesn't need transparency; geology overlay definitely does
-        background = fetch_wms(BASE_LAYER, bbox_str, "FALSE")
+        background = fetch_wms(BASE_LAYER, bbox_str, "FALSE", url=BASE_WMS_URL)
         overlay = fetch_wms(GEO_LAYERS, bbox_str, "TRUE")
 
         # Apply custom transparency to the overlay: new_alpha = old_alpha * OVERLAY_OPACITY
