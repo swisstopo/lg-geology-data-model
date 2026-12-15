@@ -21,7 +21,8 @@ releases:
       - { name: "Uster",        sheet: 128  }
       - { name: "Zweisimmen",   sheet: 1246 }
       - { name: "Zürich",       sheet: 90   }
-    release_notes: ~
+    release_notes: >
+      Data conforms to datamodel 4.6 (4.6.x); datamodel 4.7 applies from R20.
 
   - release: "R18"
     publication_date: "2026-10-28"
